@@ -48,7 +48,7 @@
                             @csrf
 
                             <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
+                                onclick="event.preventDefault();
                                                 this.closest('form').submit();">
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
@@ -76,13 +76,13 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
         </div>
-
         <!-- Tambahan: Menu Product di versi mobile -->
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('product-create')" :active="request()->routeIs('product-create')">
+            <x-responsive-nav-link :href="route('product-index')" :active="request()->routeIs('product-index')">
                 {{ __('Product') }}
             </x-responsive-nav-link>
         </div>
+
 
         <!-- Data master Dropdown -->
         <div class="hidden sm:flex sm:items-center sm:ms-6">
@@ -124,7 +124,7 @@
                     @csrf
 
                     <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
+                        onclick="event.preventDefault();
                                         this.closest('form').submit();">
                         {{ __('Log Out') }}
                     </x-responsive-nav-link>

@@ -13,14 +13,14 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified', 'RoleCheck:admin'])->name('dashboard');
 
-// ROUTE UNTUK PROFILE (SUDAH ADA SEBELUMNYA)
+// ROUTE UNTUK PROFILE 
 Route::middleware(['auth', 'verified', 'RoleCheck:admin'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// TAMBAHAN: ROUTE UNTUK PRODUCT (BARU DITAMBAHKAN)
+// TAMBAHAN: ROUTE UNTUK PRODUCT 
 Route::middleware(['auth', 'verified', 'RoleCheck:admin'])->group(function () {
     // Halaman utama daftar produk
     Route::get('/product', [ProductController::class, 'index'])->name('product-index'); 
@@ -43,6 +43,6 @@ Route::middleware(['auth', 'verified', 'RoleCheck:admin'])->group(function () {
     // Hapus produk
     Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-delete'); 
 });
-// 🟩 AKHIR TAMBAHAN PRODUCT
+//AKHIR TAMBAHAN PRODUCT
 
 require __DIR__.'/auth.php';
